@@ -1,0 +1,2 @@
+/* Contenedor centrado y tarjeta de las pantallas públicas */
+.center{min-height:100vh;display:grid;place-items:center;padding:20px}.auth{width:100%;max-width:420px;padding:28px;animation:up .4s ease}.auth.wide{max-width:640px}@keyframes up{from{opacity:0;transform:translateY(10px)}}

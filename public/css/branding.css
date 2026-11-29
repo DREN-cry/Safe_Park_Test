@@ -1,0 +1,10 @@
+/* Identidad institucional: fondos, logotipos y fondo de cada panel */
+/* ---- Identidad institucional ---- */
+.bg-login{background:linear-gradient(160deg,rgba(6,18,43,.8),rgba(8,30,70,.9)),url(/assets/fondo-atlantes.jpg) center/cover fixed}
+.bg-reg{background:linear-gradient(160deg,rgba(6,18,43,.82),rgba(8,30,70,.9)),url(/assets/fondo-edificio.jpg) center/cover fixed}
+.logo-sp{display:block;width:170px;max-width:60%;height:auto;margin:0 auto 4px}.side .brand img{display:block;width:150px;height:auto}
+.chip{display:inline-block;background:#fff;border-radius:14px;padding:6px 12px}.chip img{display:block;height:44px;width:auto}
+.inst{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px;text-align:center}.inst-side{margin:12px 0}
+/* ---- Fondo institucional de los paneles: edificio (administrador) · atlantes (alumnos) ---- */
+.bg-admin{background:linear-gradient(160deg,rgba(6,18,43,.87),rgba(8,30,70,.93)),url(/assets/fondo-edificio.jpg) center/cover fixed}
+.bg-alumno{background:linear-gradient(160deg,rgba(6,18,43,.85),rgba(8,30,70,.92)),url(/assets/fondo-atlantes.jpg) center/cover fixed}

@@ -1,0 +1,7 @@
+/* Ventana emergente de entrada/salida */
+.pop{position:fixed;top:18px;right:18px;z-index:120;width:min(440px,calc(100vw - 36px));padding:18px;display:flex;gap:16px;align-items:center;overflow:hidden;background:rgba(10,24,56,.86);animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(-14px) scale(.96)}}
+.pop .mv{display:inline-block;padding:3px 14px;border-radius:99px;font-weight:700;letter-spacing:.08em;font-size:.85rem}.pop.in{border-color:var(--ok)}.pop.out{border-color:var(--warn)}
+.pop.in .mv{background:var(--ok);color:#04261a}.pop.out .mv{background:var(--warn);color:#2b2100}.pop h3{margin:.3em 0 .1em}.pop p{margin:.1em 0}
+.pop .x{position:absolute;top:6px;right:6px;padding:2px 8px;border:0;background:none}
+.pop .cd{position:absolute;left:0;bottom:0;height:4px;width:100%;background:currentColor;transform-origin:left;animation:cd linear forwards}.pop.in .cd{color:var(--ok)}.pop.out .cd{color:var(--warn)}@keyframes cd{to{transform:scaleX(0)}}

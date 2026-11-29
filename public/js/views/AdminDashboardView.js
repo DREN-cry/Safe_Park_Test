@@ -1,0 +1,6 @@
+/** VISTA: resumen del estacionamiento (administrador). Recibe las cifras `s` de ParkingModel.stats(). */
+SP.views.Dashboard={render(s){
+  const {Table,movementColumns}=SP.components,pct=Math.round(s.inside/s.capacity*100);
+  return`<h2>Resumen del estacionamiento</h2>${s.inside>s.capacity?'<div class="note bad">⚠ Capacidad excedida</div>':''}<div class="grid"><div class="glass card"><small>Motos en el estacionamiento</small><b class="big">${s.inside}</b></div><div class="glass card"><small>Ingresos de hoy</small><b class="big">${s.today}</b></div><div class="glass card"><small>Usuarios registrados</small><b class="big">${s.users}</b></div>
+ <div class="glass card wide"><small>Ocupación</small><b class="big">${pct}%</b><div class="bar"><i class="${pct>=90?'hot':''}" style="width:${Math.min(pct,100)}%"></i></div><small>${s.inside} de ${s.capacity} espacios</small></div><a class="glass card link" href="#/users"><small>Acceso rápido</small><b>Usuarios registrados →</b></a></div>
+ <div class="glass pad"><div class="row"><h3>Movimientos recientes</h3><a class="btn" href="#/history">Ver historial completo</a></div>${Table.table(movementColumns(),s.recent,'Aún no hay movimientos registrados')}</div>`}};

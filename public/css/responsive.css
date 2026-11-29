@@ -1,0 +1,3 @@
+/* Adaptación a tabletas/móviles y preferencia de movimiento reducido */
+@media(max-width:800px){.layout{flex-direction:column;padding:10px}.side{width:100%;height:auto;position:static;padding:10px}.side nav{flex-direction:row;overflow-x:auto}.side nav a{white-space:nowrap}.who,.brand{display:none}.card.wide{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

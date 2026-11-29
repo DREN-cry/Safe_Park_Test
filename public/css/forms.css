@@ -1,0 +1,112 @@
+/* Campos, botones, pestañas (.seg) y notas */
+.fld{margin:0 0 12px;flex:1}label{display:block;font-size:.82rem;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,.08);color:var(--tx);font:inherit;outline:0;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(59,130,246,.25)}input:user-invalid,select:user-invalid{border-color:var(--bad)}
+
+/* Select nativo (respaldo si el JS no carga): flecha azul clara propia y tema oscuro */
+select{color-scheme:dark;cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%2393c5fd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px}
+select option,select optgroup{background-color:#1b2745;color:#f1f5f9}
+
+/* Fecha nativa (respaldo si el JS no carga): tema oscuro e icono claro */
+input[type="date"]{color-scheme:dark}
+input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;filter:invert(.8) sepia(1) saturate(2.5) hue-rotate(185deg)}
+
+/* Desplegable personalizado de cristal (js/components/CustomSelect.js) */
+.sp-sel{position:relative}
+.sp-sel .sp-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;border:0;padding:0;background:none;box-shadow:none}
+
+/* Botón */
+.sp-sel .sp-sel-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0;padding:10px 12px;text-align:left;border-radius:12px;border:1px solid var(--bd);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.14);color:var(--tx);font-weight:600;transform:none;transition:.2s}
+.sp-sel .sp-sel-btn:hover:not(:disabled){background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08));transform:none}
+.sp-sel.open .sp-sel-btn,.sp-sel .sp-sel-btn:focus-visible{border-color:var(--ac);box-shadow:0 0 0 3px rgba(59,130,246,.25),inset 0 1px 0 rgba(255,255,255,.14);outline:0}
+.sp-sel.sp-empty .sp-sel-txt{color:var(--mut);font-weight:400}
+.sp-sel .sp-native:user-invalid ~ .sp-sel-btn{border-color:var(--bad)}
+
+/* Flecha dentro de una pastilla circular */
+.sp-sel-arrow{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(147,197,253,.14);color:#93c5fd;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s}
+.sp-sel .sp-sel-btn:hover .sp-sel-arrow,.sp-sel.open .sp-sel-arrow{background:rgba(147,197,253,.26)}
+.sp-sel.open .sp-sel-arrow{transform:rotate(180deg)}
+
+/* Panel de cristal */
+.sp-sel-list{position:absolute;z-index:50;left:0;right:0;top:calc(100% + 8px);margin:0;padding:8px;list-style:none;max-height:272px;overflow-y:auto;border-radius:18px;border:1px solid rgba(255,255,255,.16);background:radial-gradient(120% 90% at 0% 0%,rgba(96,140,255,.28),transparent 60%),linear-gradient(160deg,rgba(38,58,108,.62),rgba(12,19,42,.78));-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 0 0 1px rgba(147,197,253,.18),0 24px 50px rgba(0,0,0,.5),0 0 40px rgba(59,130,246,.18),inset 0 1px 0 rgba(255,255,255,.2);transform-origin:top;animation:spSelIn .22s cubic-bezier(.2,.8,.2,1)}
+.sp-sel.up .sp-sel-list{top:auto;bottom:calc(100% + 8px);transform-origin:bottom}
+.sp-sel-list[hidden]{display:none}
+
+/* Opciones */
+.sp-sel-list li{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:11px;color:var(--tx);cursor:pointer;transition:background .15s,transform .15s,padding .15s;opacity:0;animation:spSelItem .28s ease-out forwards}
+.sp-sel-list li+li{margin-top:2px}
+.sp-sel-list li.ph{color:var(--mut)}
+.sp-sel-list li.act{background:rgba(255,255,255,.1);transform:translateX(3px)}
+.sp-sel-list li.act::before{content:"";position:absolute;left:-1px;top:20%;bottom:20%;width:3px;border-radius:3px;background:linear-gradient(180deg,#60a5fa,#818cf8)}
+.sp-sel-list li.sel{background:linear-gradient(135deg,rgba(59,130,246,.92),rgba(99,102,241,.82));color:#fff;font-weight:600;box-shadow:0 6px 16px rgba(59,130,246,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.sp-sel-list li.sel::before{display:none}
+.sp-sel-list li.sel::after{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.22);font-size:.72rem;line-height:1}
+.sp-sel-list li.dis{opacity:.4!important;cursor:not-allowed}
+
+/* Entrada escalonada de las opciones */
+.sp-sel-list li:nth-child(1){animation-delay:.02s}.sp-sel-list li:nth-child(2){animation-delay:.05s}.sp-sel-list li:nth-child(3){animation-delay:.08s}.sp-sel-list li:nth-child(4){animation-delay:.11s}
+.sp-sel-list li:nth-child(5){animation-delay:.14s}.sp-sel-list li:nth-child(6){animation-delay:.17s}.sp-sel-list li:nth-child(7){animation-delay:.2s}.sp-sel-list li:nth-child(n+8){animation-delay:.23s}
+
+/* Barra de desplazamiento */
+.sp-sel-list::-webkit-scrollbar{width:8px}
+.sp-sel-list::-webkit-scrollbar-track{background:transparent;margin:8px 0}
+.sp-sel-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:8px}
+.sp-sel-list::-webkit-scrollbar-thumb:hover{background:rgba(147,197,253,.4)}
+
+/* Calendario personalizado de cristal (js/components/CustomDate.js) */
+.sp-date{position:relative}
+.sp-date .sp-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;border:0;padding:0;background:none;box-shadow:none}
+
+/* Botón del campo */
+.sp-date .sp-date-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0;padding:10px 12px;text-align:left;border-radius:12px;border:1px solid var(--bd);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.14);color:var(--tx);font-weight:600;transition:.2s}
+.sp-date .sp-date-btn:hover:not(:disabled){background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08))}
+.sp-date.open .sp-date-btn,.sp-date .sp-date-btn:focus-visible{border-color:var(--ac);box-shadow:0 0 0 3px rgba(59,130,246,.25),inset 0 1px 0 rgba(255,255,255,.14);outline:0}
+.sp-date.sp-empty .sp-date-txt{color:var(--mut);font-weight:400}
+.sp-date .sp-native:user-invalid ~ .sp-date-btn{border-color:var(--bad)}
+.sp-date-ico{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(147,197,253,.14);color:#93c5fd;transition:background .2s}
+.sp-date .sp-date-btn:hover .sp-date-ico,.sp-date.open .sp-date-ico{background:rgba(147,197,253,.26)}
+
+/* Panel del calendario */
+.sp-date-pop{position:absolute;z-index:60;left:0;top:calc(100% + 8px);min-width:292px;max-width:calc(100vw - 16px);padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.16);background:radial-gradient(120% 90% at 0% 0%,rgba(96,140,255,.28),transparent 60%),linear-gradient(160deg,rgba(38,58,108,.66),rgba(12,19,42,.84));-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 0 0 1px rgba(147,197,253,.18),0 24px 50px rgba(0,0,0,.5),0 0 40px rgba(59,130,246,.18),inset 0 1px 0 rgba(255,255,255,.2);transform-origin:top left;animation:spSelIn .22s cubic-bezier(.2,.8,.2,1)}
+.sp-date.up .sp-date-pop{top:auto;bottom:calc(100% + 8px);transform-origin:bottom left}
+.sp-date.right .sp-date-pop{left:auto;right:0;transform-origin:top right}
+.sp-date-pop[hidden]{display:none}
+
+/* Encabezado: mes y flechas */
+.sp-date .sp-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}
+.sp-date .sp-nav{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#93c5fd}
+.sp-date .sp-nav:hover:not(:disabled){background:rgba(147,197,253,.28);color:#dbeafe}
+.sp-date .sp-title{flex:1;padding:7px 10px;border:0;border-radius:10px;background:none;color:var(--tx);font-weight:700}
+.sp-date .sp-title:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.sp-date button:hover:not(:disabled){transform:none}
+
+/* Días de la semana y cuadrícula */
+.sp-date .sp-wd,.sp-date .sp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.sp-date .sp-wd span{padding:4px 0 6px;font-size:.74rem;color:var(--mut)}
+.sp-date .sp-d{height:36px;padding:0;border:0;border-radius:10px;background:none;color:var(--tx);font-weight:500}
+.sp-date .sp-d:hover:not(:disabled):not(.sel){background:rgba(255,255,255,.14)}
+.sp-date .sp-d.hoy{box-shadow:inset 0 0 0 1px rgba(147,197,253,.75);color:#bfdbfe}
+.sp-date .sp-d.act{background:rgba(255,255,255,.12)}
+.sp-date .sp-d.sel{background:linear-gradient(135deg,rgba(59,130,246,.95),rgba(99,102,241,.85));color:#fff;font-weight:700;box-shadow:0 6px 16px rgba(59,130,246,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.sp-date .sp-d:disabled{opacity:.3;cursor:not-allowed}
+
+/* Selector de mes */
+.sp-date .sp-months{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sp-date .sp-mo{height:44px;padding:0;border:0;border-radius:12px;background:rgba(255,255,255,.06);color:var(--tx);text-transform:capitalize}
+.sp-date .sp-mo:hover:not(:disabled):not(.sel){background:rgba(255,255,255,.16)}
+.sp-date .sp-mo.hoy{box-shadow:inset 0 0 0 1px rgba(147,197,253,.75)}
+.sp-date .sp-mo.sel{background:linear-gradient(135deg,rgba(59,130,246,.95),rgba(99,102,241,.85));color:#fff;font-weight:700}
+
+/* Pie: Borrar y Hoy */
+.sp-date .sp-foot{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
+.sp-date .sp-foot button{padding:6px 12px;border:0;border-radius:10px;background:none;color:#93c5fd;font-weight:600}
+.sp-date .sp-foot button:hover:not(:disabled){background:rgba(147,197,253,.18);color:#dbeafe}
+
+@keyframes spSelIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes spSelItem{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sp-sel-list,.sp-sel-list li,.sp-date-pop{animation:none;opacity:1}}
+
+.err{display:block;color:var(--bad);min-height:0}.btn,button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--gl);color:var(--tx);padding:9px 16px;border-radius:12px;text-decoration:none;transition:.2s;display:inline-block}
+.btn:hover,button:hover:not(:disabled){background:rgba(255,255,255,.16);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:wait}.pri{background:var(--ac);border-color:var(--ac);width:100%;margin-top:6px}.pri:hover{background:#2563eb!important}.sm{padding:4px 10px;font-size:.85rem}
+.seg{display:flex;gap:4px;padding:4px;background:rgba(0,0,0,.25);border-radius:14px;margin:12px 0}.seg button{flex:1;border:0;background:none}.seg .on{background:var(--ac)}
+.note{padding:10px 14px;border-radius:12px;margin:10px 0}.note.ok{background:rgba(52,211,153,.15);color:var(--ok)}.note.bad{background:rgba(248,113,113,.15);color:var(--bad)}
