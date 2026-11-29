@@ -6,7 +6,7 @@ const E = {
     ...process.env,
 
     DEVICE_KEY: process.env.ESP_API_KEY || process.env.DEVICE_KEY || '',
-    SESSION_SECRET: process.env.SESSION_SECRET || 'dev-change-me',
+    SESSION_SECRET: process.env.SESSION_SECRET || '',    
     PORT: process.env.PORT || 3000,
     BASE_URL: process.env.BASE_URL || 'http://localhost:3000',
     ADMIN_DOMAIN: process.env.ADMIN_DOMAIN || 'utvm.edu.mx',
